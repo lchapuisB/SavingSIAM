@@ -1,0 +1,369 @@
+\documentclass[11pt, a4paper]{article}
+
+\makeatletter
+\def\input@path{{../}}
+\makeatother
+
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small, labelfont=bf}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\graphicspath{{../}}
+\usepackage[authoryear,round]{natbib}
+\usepackage{setspace}
+\usepackage{footnote}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{eurosym}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!70!black
+}
+
+\definecolor{terracotta}{RGB}{190, 78, 58}
+\definecolor{mutedgold}{RGB}{162, 118, 18}
+\definecolor{emerald}{RGB}{28, 118, 65}
+\definecolor{lightemerald}{RGB}{32, 148, 122}
+\definecolor{cobaltblue}{RGB}{45, 105, 165}
+
+\setstretch{1.10}
+\setlength{\bibsep}{1pt}
+\titlespacing*{\section}{0pt}{1.2ex plus 0.3ex minus .2ex}{0.5ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus 0.2ex minus .2ex}{0.4ex plus .15ex}
+\titlespacing*{\subsubsection}{0pt}{0.8ex plus 0.2ex minus .2ex}{0.3ex plus .15ex}
+
+\begin{document}
+
+\title{\vspace{-1.3cm}\Large \textbf{Should I Save \textit{and} Should I Go? A Spatial Model of Climate Change Adaptation with Saving and Migration}\thanks{Condensed 10-page version of a paper resulting from my Master's thesis at the Paris School of Economics (30-page version available \href{https://lchapuisb.github.io/SavingSIAM/writing_sample_30p.pdf}{here}). I thank Katheline Schubert and Marc Fleurbaey for their guidance, and Lucas Chancel, Hélène Ollivier, Adrien Bilal, Martin Breux, Camille Lemonde, and Eve Samani for helpful comments. All remaining errors are my own.}}
+\author{
+    \textbf{Léon Chapuis}\thanks{Email: \href{mailto:leon.chapuis@ens.psl.eu}{leon.chapuis@ens.psl.eu}.}
+}
+\date{\vspace{-0.7em}November 2026\vspace{-0.9em}}
+\maketitle
+\thispagestyle{plain}
+
+\section{Introduction}
+
+Climate change is underway, with global temperatures up by $+1.1^\circ\text{C}$ and IPCC projections anticipating an additional $+2.0^\circ\text{C}$ to $+4.0^\circ\text{C}$ by 2100 \citep{lee_ipcc_2023}. Because climate damages are heterogeneous across regions, adaptation is tied to the spatial distribution of shocks. However, integrating wealth accumulation into spatial frameworks faces a curse of dimensionality when tracking population and capital jointly \citep{desmet_spatial_2025}, leading spatial climate models to simplify household behaviour by assuming all income is consumed. Yet saving is a key intertemporal margin alongside migration, smoothing consumption against multi-decade damages and buffering earnings risk upon relocation. This paper develops a dynamic, quantitative spatial model incorporating both saving and migration as adaptive mechanisms to climate change while maintaining analytical tractability.
+
+I build on \citet{dvorkin_geography_2025} (hereafter DG): an endowment economy with $J$ local labour markets differing in wages, amenities, housing costs, and productivity shock variances. Risk-averse, heterogeneous workers face uninsurable idiosyncratic productivity and location preference shocks, exhibit Constant Absolute Risk Aversion (CARA) preferences, move subject to mobility frictions, and save via a risk-free bond. The absence of wealth effects under CARA yields closed-form solutions for consumption and saving, ensuring the analytical separation of migration and saving choices.
+
+I introduce three innovations to this framework. First, I incorporate transitional dynamics to capture how workers anticipate future damages and how long adaptation takes. Second, I introduce an exogenous climate trajectory from 2010 to 2100 by mapping the county-level estimates of \citet{hsiang_estimating_2017} into wages, amenities, and housing costs. Third, I separate moving costs from baseline amenities via a two-parameter gravity structure during calibration. Calibrated to all 51 U.S.\ states (including D.C.) for 2010 and simulated from 2010 to 2500, the baseline and counterfactuals shutting down foresight, mobility, or saving yield four main sets of results.
+
+\textbf{(i) Baseline adaptation:} under saving, migration, and perfect foresight, spatial reallocation almost offsets aggregate income losses (Florida loses over 80\% of its population), while anticipatory precautionary saving during 2010--2100 smooths consumption along a 300-year transition and limits the aggregate welfare loss to 0.5\%, masking a wealth drop of over 20\% in Southeastern states versus a gain above 10\% in Montana.
+\textbf{(ii) Perfect foresight:} when workers are myopic, they do not accumulate precautionary savings between 2010 and 2100, making the 2100 welfare drop four times larger and adding 100 years to convergence.
+\textbf{(iii) Shutting down migration:} infinite moving costs raise the no-climate wealth-to-income ratio from 4.1 to 7.3, push the climate-induced peak to $+6\%$ (vs.\ $+4.5\%$ in the baseline), and yield a 1.5\% long-run welfare loss.
+\textbf{(iv) Shutting down saving:} when workers cannot save, the inter-state migration rate rises from 2.5\% to 2.7\%, confirming substitutability \citep{bilal_location_2021}, while long-run welfare drops by 2.8\%.
+
+\smallskip
+\noindent Together, these scenarios reveal both substitutability and complementarity between mobility and wealth accumulation, even though CARA preferences make individual decisions independent of current wealth. Along the transition path, liquid precautionary saving responds on impact to anticipated damages (so anticipating without moving outperforms moving without foresight by 2100), whereas spatial reallocation unfolds over centuries. Across space, complementarity runs both ways: wealth enables migrants to absorb the high uninsurable variance penalty of productive Northern states without dispersing into lower-variance regions, while the option to migrate under preference shocks generates a demand for heterogeneous precautionary saving across space.
+
+\paragraph{Related literature.} First, existing spatial climate models examine one adaptation margin at a time: incorporating forward-looking migration while abstracting from individual worker saving \citep{caliendo_trade_2019, desmet_climate_2024, desmet_spatial_2025}, or separating mobile hand-to-mouth workers from immobile capitalists \citep{kleinman_dynamic_2023, bilal_anticipating_nodate}. Second, a recent literature combines endogenous worker wealth with geographic mobility in steady state or outside climate applications \citep{giannone_unpacking_2023, dvorkin_geography_2025}, building on substitutability \citep{bilal_location_2021} and complementarity. Third, recent numerical climate models with joint saving and migration \citep{abajian_savings_2025, sun_wealth_2025} capture borrowing or housing frictions at the cost of black-box dynamics. Extending \citet{dvorkin_geography_2025} to 500-year climate transitions while disentangling moving costs from amenities makes the opposite trade-off, delivering closed-form policy rules that trace and decompose each mechanism.
+
+
+\section{Model}
+\label{sec:model}
+Building on \citet{dvorkin_geography_2025}, I introduce spatially heterogeneous climate change damages and a dynamic transition path into an endowment economy without production (exogenous wages, prices, and interest rates $r_t = r$), where savings represent workers' accumulated wealth. Time is discrete and each period represents one year.
+
+\subsection{Core Structure and Assumptions}
+\paragraph{The Spatial Economy.} The economy consists of $J$ local labour markets, each characterised by time-varying wages $w_{j,t}$, amenities $A_{j,t}$, and housing costs $q_{j,t}$. A unit-mass continuum of workers faces a constant per-period death probability $\delta$ (Blanchard-Yaari perpetual youth) and is replaced by a newborn cohort of measure $\delta$ starting with assets $a_0$ and $z = 0$. Workers can relocate at the beginning of each period subject to non-pecuniary moving frictions $\psi_{j,\ell}$ ($\psi_{j,j} = 0$, $\psi_{j,\ell} \geq 0$ for $j \neq \ell$) and i.i.d.\ Weibull preference shocks $\varepsilon \in \mathbb{R}^J_+$ with shape $\nu > 0$ and scale $\lambda = \bar{\lambda}\frac{J^{1/\nu}}{\Gamma(1+1/\nu)}$, normalising the expected minimum across $J$ draws to $\bar{\lambda}$. Beyond governing mobility, these uninsurable preference shocks create a spatial precautionary savings motive because workers in high-wage locations risk drawing a preference shock for a lower-wage region.
+
+\paragraph{Income Process and Incomplete Markets.} Efficient labour supplied inelastically by worker $i$ is $(1 + z'_i + \eta'_i)$, where $z'_i = \rho z_i + \epsilon'_i$ is an AR(1) persistent shock with common autocorrelation $\rho \in [0,1]$, while $\epsilon'_i \sim \mathcal{N}(0, \sigma^2_{\epsilon, \ell})$ and $\eta'_i \sim \mathcal{N}(0, \sigma^2_{\eta, \ell})$ are i.i.d.\ normal shocks with location-specific variances (discretised into $N_z = 15$ Rouwenhorst grid nodes). Without state-contingent claims against income or preference shocks, workers partially self-insure via a global risk-free bond priced at $1/(1 + r_t)$ paying one unit of consumption next period conditional on survival.
+
+\paragraph{Climate Change and Workers.} An exogenous, permanent, and anticipated climate trajectory $(D^w_{j,t}, D^A_{j,t}, D^q_{j,t})$ shifts wages and housing costs multiplicatively and amenities additively in utility units. Intra-period CARA utility with absolute risk aversion $\gamma$ is:
+\begin{equation}
+u(c_{j,t}(a, z^\prime, \eta^\prime), A_{j,t}) = -\frac{1}{\gamma} e^{-\gamma c_{j,t}(a, z^\prime, \eta^\prime) - (A_{j,t} - D^A_{j,t})}
+\end{equation}
+With no borrowing constraints (subject to $\lim_{t \rightarrow +\infty}\frac{a_{j,t}}{(1 + r_t)^t} = 0$), the conditional budget constraint in destination $j$ is:
+\begin{equation}
+c_{j,t}(a, z^\prime, \eta^\prime) + \frac{a_{j,t+1}}{1 + r_t} + q_{j,t}(1+ D^q_{j,t}) = w_{j,t}(1-D^w_{j,t})(1 + z^\prime + \eta^\prime) + a
+\label{eq:budget}
+\end{equation}
+Each period, workers enter with $(a, z)$, draw $\varepsilon$, observe climate-adjusted fundamentals $(w, A, q)$, and choose destination $j$; after relocating, they realise $(z^\prime, \eta^\prime)$, choose $(c_{j,t}, a_{j,t+1})$, and survive with probability $1-\delta$.
+
+\subsection{Workers' Program}
+\label{sec:workers_program}
+Let $V_{j,t}(a, z, \varepsilon)$ be the ex-ante value function in origin $j$. Under CARA utility, $e^{\psi_{j\ell}}$ and $\varepsilon_\ell$ act as multiplicative scalars that cancel out of intra-period first-order conditions, making consumption and saving depend only on destination $\ell$ and idiosyncratic states:
+\begin{equation}
+V_{j,t}(a, z, \varepsilon) = \max_{\ell} \Bigl\{ \varepsilon_\ell e^{\psi_{j\ell}} \mathbb{E}_{\eta^\prime, z^\prime | z, \ell} \Bigl[ \max_{c_{\ell,t}, a_{\ell,t+1}} \Bigl\{ -\frac{1}{\gamma} e^{-\gamma c_{\ell,t} - (A_{\ell,t} - D^A_{\ell,t})} + \beta \mathbb{E}_{\varepsilon^\prime} \bigl[ V_{\ell,t+1}(a_{\ell,t+1}, z^\prime, \varepsilon^\prime) \bigr] \Bigr\} \Bigr] \Bigr\}
+\end{equation}
+subject to Equation~\eqref{eq:budget}. Let $\tilde{y}_{\ell,t} = (1 - D^w_{\ell,t})w_{\ell,t} - q_{\ell,t}(1+ D^q_{\ell,t})$, $\tilde{w}_{\ell,t} = (1 - D^w_{\ell,t})w_{\ell,t}$, and $\tilde{A}_{\ell,t} = A_{\ell,t} - D^A_{\ell,t}$. Following Proposition 1 of \citet{dvorkin_geography_2025} with a stationary interest rate $r_t = r$, the marginal propensity to consume out of wealth is $\frac{r}{1+r}$ and optimal consumption-savings rules in destination $\ell$ are:
+\begin{align}
+c_{\ell,t}(a, z^\prime, \eta^\prime) &= \Xi_{\ell,t}(z^\prime) + \frac{r}{1+r} \left[ \tilde{y}_{\ell,t} + \tilde{w}_{\ell,t}\eta^\prime + a \right] \label{eq:cpol} \\
+a_{\ell,t+1}(a, z^\prime, \eta^\prime) &= \left[ \tilde{y}_{\ell,t} + \tilde{w}_{\ell,t}\eta^\prime + a \right] + (1+r) \left( \tilde{w}_{\ell,t}z^\prime - \Xi_{\ell,t}(z^\prime) \right) \label{eq:apol}
+\end{align}
+while the bilateral migration share $\mu_{j\ell,t}(z)$ from $j$ to $\ell$ is:
+\begin{equation}
+\mu_{j\ell,t}(z) = \frac{ e^{\nu \mathbb{B}_{1,j\ell,t}} \left( \mathbb{E}_{z^\prime | z, \ell} \left[ e^{-\gamma \Xi_{\ell,t}(z^\prime)} \right] \right)^{-\nu} }{ \sum_{m=1}^J e^{\nu \mathbb{B}_{1,jm,t}} \left( \mathbb{E}_{z^\prime | z, m} \left[ e^{-\gamma \Xi_{m,t}(z^\prime)} \right] \right)^{-\nu} }
+\label{eq:mu}
+\end{equation}
+with $\mathbb{B}_{1,j\ell,t} = \tilde{A}_{\ell,t} - \psi_{j\ell} + \gamma \left(\frac{r}{1+r}\right) \tilde{y}_{\ell,t} - \frac{1}{2}\left(\frac{r}{1+r} \gamma \tilde{w}_{\ell,t}\right)^2 \sigma_{\eta,\ell}^2$, and the continuation term $\Xi_{\ell,t}(z^\prime)$ is defined recursively as:
+\begin{align}
+\Xi_{\ell,t}(z^\prime) &= -\frac{1}{\gamma(1+r)} \Bigg( \log(\beta(1+r)) - \gamma r \tilde{w}_{\ell,t}z^\prime + \tilde{A}_{\ell,t} + \log(\bar{\lambda}) \nonumber \\
+&\quad - \frac{1}{\nu} \log \left[ \frac{1}{J} \sum_{m=1}^J e^{\nu \mathbb{B}_{1,\ell m, t+1}} \left( \mathbb{E}_{z^{\prime\prime} | z^\prime, m} \left[ e^{-\gamma \Xi_{m,t+1}(z^{\prime\prime})} \right] \right)^{-\nu} \right] \Bigg) \label{eq:Xi}
+\end{align}
+The term $\Xi_{\ell,t}(z^\prime)$ acts as a state-dependent intercept capturing expected future permanent income, precautionary savings against spatial and income risks, and future mobility option values. Because $\Xi_{\ell,t}(z^\prime)$ is independent of $a$, the state space reduces to $(z, \ell)$, decoupling migration from wealth and generating spatial sorting of high-$z$ workers into high-wage states. At the aggregate level, let $\Lambda_t(\ell, z)$ denote the worker density ($\sum_{\ell=1}^J \int \Lambda_t(\ell, z)\,\mathrm{d}z = 1$), $L_{\ell,t} = \int \Lambda_t(\ell, z)\,\mathrm{d}z$ the local population share, and $\bar{a}_t(\ell, z)$ mean asset holdings, whose aggregation follows Proposition 2 of \citet{dvorkin_geography_2025}.
+
+\subsection{Computation of the Dynamic Transition}
+\label{sec:transition}
+Because the original paper compares only two steady states, I introduce a transition-path algorithm. Since $\Xi_{\ell,t}(z)$ and hence $\mu_{j\ell,t}(z)$ do not depend on $a$, the value function, population distribution, and wealth distribution can be solved sequentially without joint iteration:
+\begin{equation}
+  \underbrace{\Xi_T \to \Xi_{T-1} \to \cdots \to \Xi_1}_{\text{Backward: no $\Lambda$, no $a$}}
+  \quad\longrightarrow\quad
+  \underbrace{\Lambda_0 \to \Lambda_1 \to \cdots \to \Lambda_T}_{\text{Forward: no $a$}}
+  \quad\longrightarrow\quad
+  \underbrace{\bar a_0 \to \bar a_1 \to \cdots \to \bar a_T}_{\text{Forward: uses both}}
+  \label{eq:three_stage}
+\end{equation}
+Climate damages follow a linear ramp over $t = 0,\ldots,T_{\text{shock}}$ and remain constant up to $T_{\text{sim}} = 500$. In Stage 1, starting from the terminal fixed point $\Xi_T = \Xi^*_{SS,T}$ of eq.~\eqref{eq:Xi}, backward induction sweeps from $t = T{-}1$ to $t = 1$ via eq.~\eqref{eq:Xi}. In Stage 2, starting from $\Lambda_0 = \Lambda^*_{SS,0}$, population evolves forward as $\boldsymbol{\Lambda}_{t+1} = \boldsymbol{\Lambda}_t \cdot \mathbf{T}_t$ ($\boldsymbol{\Lambda}_t \in \mathbb{R}^{1 \times JN_z}$), where $\mathbf{T}_t$ combines surviving workers $(1-\delta)\,\mu_{j\ell,t}(z)\,\Pi^\ell_{z,z'}$ via eq.~\eqref{eq:mu} and newborns $\delta\,\mu_{j\ell,t}(0)\,\Pi^\ell_{0,z'}$. In Stage 3, because eq.~\eqref{eq:apol} is affine in $a$, per-capita wealth $\bar a_t(\ell,z)$ evolves linearly from $\bar a_0 = \bar a^*_{SS,0}$ by summing survivor transfers (via $\mathbf{T}^{\mathrm{surv}}_t$), destination net savings $\Lambda_{t+1}(\ell,z') \cdot S_{\ell,t}(z')$ with $S_{\ell,t}(z') = \tilde y_{\ell,t} + (1{+}r)[\tilde w_{\ell,t} z' - \Xi_{\ell,t}(z')]$, and newborn endowments, then dividing by $\Lambda_{t+1}$.
+
+
+\section{Calibration}
+\label{sec:calibration}
+I bring the model to all 51 U.S.\ states (including D.C.). External parameters fix $r_t = r = 0.03$, survival-weighted $\beta = 1/(1+r) = 0.971$, $\gamma = 3$ ($\gamma\bar{c} \approx 2.2$ at mean consumption), and $\delta = 0.025$ with $a_0 = 0$ (ensuring a unique stationary wealth distribution under $\beta(1+r)=1$). Housing costs are $q_{\ell, t} = \alpha_h \frac{RPP_\ell}{100}$, setting the national housing-to-income ratio $\alpha_h = 0.3$ (BLS) weighted by state relative housing prices from the Bureau of Economic Analysis (BEA, 2010--2015). For the spatialised income process, I adopt the estimates of \citet{dvorkin_geography_2025} from CPS-ORG (2010--2019), IRS SOI (2015--2016) migration flows, and PSID (1991--1997) for state wages ($w_\ell$), shock variances ($\sigma_{\epsilon,\ell}^2$, $\sigma_{\eta,\ell}^2$), and common autocorrelation ($\rho = 0.934$).
+
+\subsection{Internal Calibration}
+\paragraph{Parameter specification.} Bilateral migration costs follow a two-parameter gravity specification:
+\begin{equation}
+  \psi_{j\ell} = \psi_{\text{fix}} + \psi_{\text{dist}} \log(\text{dist}_{j\ell} + 1).
+\end{equation}
+Unlike non-parametric $J \times J$ moving cost matrices \citep[e.g.,][]{dvorkin_geography_2025}, this breaks collinearity with baseline amenities $A_\ell$, identifying them from population shares as needed for amenity climate shocks ($D^A$). Because multiple $(\psi, \nu)$ pairs match static aggregate moments while implying different dynamic responses \citep[as noted by][]{sun_wealth_2025}, I fix $\nu = 3.95$ following \citet{dvorkin_geography_2025}, \citet{caliendo_trade_2019}, and \citet{kleinman_dynamic_2023}, avoiding downward bias in $\nu$ from smooth gravity costs.
+
+\paragraph{Algorithm and fit.} A nested fixed-point routine calibrates $\theta = (\psi_{\text{fix}}, \allowbreak \psi_{\text{dist}}, \bar\lambda)$ to $(1.633, \allowbreak 0.405, \allowbreak 0.371)$ in an outer loop to match the interstate migration rate, average log-distance of moves, and aggregate wealth-to-earnings ratio, while an inner contraction mapping updates zero-mean $\{A_\ell\}$ to match state population shares (e.g.\ California $0.902$, New York $0.609$, Texas $0.557$; Table~\ref{tab:calibration_fit}). The model yields a spatial sorting slope (regressing $\mathbb{E}(z|j)$ on $\log w_j$) of $0.20$ versus $0.11$ in \citet{dvorkin_geography_2025}; calibrating $\nu$ internally yields $\nu = 2.18$ with smaller migration responses but unchanged qualitative conclusions. Out of sample, model-implied state wealth aligns with empirical state wealth, and predicted log bilateral migration shares across all 2,550 state pairs achieve a Pearson correlation of $0.7214$ with ACS (2010--2019) flows.
+
+\begin{table}[!htb]
+    \centering
+    \small
+    \caption{Targeted Aggregate Moments and Model Fit}
+    \label{tab:calibration_fit}
+    \begin{tabular}{lrr}
+        \toprule
+        Moment & Target & Model \\
+        \midrule
+        Aggregate out-migration rate & 0.0250 & 0.0250 \\
+        Aggregate wealth-to-earnings ratio & 4.0900 & 4.0888 \\
+        Max.\ abs.\ error in population shares & $<10^{-5}$ & $5.8 \times 10^{-7}$ \\
+        Average log-distance of moves & 0.5032 & 0.5032 \\ 
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Climate Change Damages}
+Exogenous climate shocks derive from the RCP~8.5 (2080--2099) county-level projections of \citet{hsiang_estimating_2017}, aggregated using population and income weights into three model channels: labour productivity ($\bar L_\ell$), agricultural yields ($\bar Y_\ell^{\text{agri}}$ scaled by BEA agriculture GDP share $s_\ell^{\text{agri}}$), and coastal damages ($\bar C_\ell$) enter wages; mortality ($\bar M_\ell$ per 100k) and crime ($\bar R_\ell$ per 100k) enter amenities via $MRS_{A,c} = 1/\gamma$ (valued using $\text{VSL}=\$9.0\text{M}$, expected violent/property crime cost $\mathbb{E}[\text{VSC}]$, and CPS-ORG mean income $\bar{Y}_{\text{US}} = \$48{,}668.71$); and energy expenditures ($\bar E_\ell$ scaled by state electricity share $s_\ell^{\text{energy}}$) enter housing costs:
+\begin{align}
+  \text{shock\_wage}_\ell &= \frac{\bar L_\ell}{100}
+    + \frac{\bar Y_\ell^{\text{agri}}}{100} \cdot s_\ell^{\text{agri}}
+    - \frac{\bar C_\ell}{100}, \qquad
+  \text{shock\_housing}_\ell = \frac{\bar E_\ell}{100} \cdot s_\ell^{\text{energy}}, \label{eq:shock_wage} \\
+  \text{shock\_amenity}_\ell &= \gamma \left[ \left(\frac{\bar M_\ell}{100{,}000}\right) \frac{\text{VSL}}{\bar{Y}_{\text{US}}} + \left(\frac{\bar R_\ell}{100{,}000}\right) \frac{\mathbb{E}[\text{VSC}]}{\bar{Y}_{\text{US}}} \right]. \label{eq:shock_amenity}
+\end{align}
+These shocks enter the terminal steady state as $w_{\ell, \text{term}} = w_{\ell, \text{init}}\,(1 + \text{shock\_wage}_\ell)$, $A_{\ell, \text{term}} = A_{\ell, \text{init}} - \allowbreak \text{shock\_amenity}_\ell$, and $q_{\ell, \text{term}} = q_{\ell, \text{init}}\,(1 + \text{shock\_housing}_\ell)$ (i.e., $D^w_{\ell,\text{term}} = -\text{shock\_wage}_\ell$, $D^A_{\ell,\text{term}} = \text{shock\_amenity}_\ell$, $D^q_{\ell,\text{term}} = \text{shock\_housing}_\ell$; excess mortality $\bar M_\ell / 100\text{k} \sim 10^{-4}$ is second-order relative to $\delta = 0.025$). Across states, wages decline by $1.0\%$ on average (peaking at $-4.2\%$ in Nebraska), housing cost shifts average $+0.2\%$, and consumption-equivalent amenity losses average $1.01\%$, peaking at $7.81\%$ in Florida while Maine and Alaska gain up to $3.50\%$ via reduced winter mortality.
+
+
+\section{Baseline Climate Transition}
+\label{sec:baseline}
+The dynamic simulation runs over $T_{\text{sim}} = 500$ years: a 90-year linear climate ramp (2010--2100) followed by 410 periods of steady-state padding under perfect foresight.
+
+\subsection{National Aggregate and Transition Dynamics}
+Figure~\ref{fig:trans_dyn_pf} shows that modest aggregate effects conceal large regional shifts. As agents anticipate future damages over 2010--2100, they accumulate precautionary savings and raise aggregate wealth by 4.5\% at its peak, before consuming this wealth along a 300-year transition toward steady-state levels close to 2010. The interstate migration rate rises slightly before returning to baseline, while the national average wage increases marginally (by about \$250 on a \$50,000 base) as population reallocates toward less-damaged, high-wage Northern states.
+
+\begin{figure}[!htb]
+  \centering
+  \caption{Dynamic Moments (Perfect Foresight)}
+  \label{fig:trans_dyn_pf}
+  \begin{minipage}[t]{0.24\textwidth}
+    \centering
+    \small{(a) Earnings}
+    \includegraphics[width=\textwidth]{../Output/big_nu/graph_perfect_foresight/dynamic_moments/dynamic_moments_national_earnings.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.24\textwidth}
+    \centering
+    \small{(b) Mobility}
+    \includegraphics[width=\textwidth]{../Output/big_nu/graph_perfect_foresight/dynamic_moments/dynamic_moments_national_mobility.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.24\textwidth}
+    \centering
+    \small{(c) Wealth}
+    \includegraphics[width=\textwidth]{../Output/big_nu/graph_perfect_foresight/dynamic_moments/dynamic_moments_national_wealth.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.24\textwidth}
+    \centering
+    \small{(d) W/Y Ratio}
+    \includegraphics[width=\textwidth]{../Output/big_nu/graph_perfect_foresight/dynamic_moments/dynamic_moments_national_wy.png}
+  \end{minipage}
+  \begin{minipage}{\textwidth}
+  \vspace{0.2em}
+  \footnotesize{\textbf{Note:} Aggregate time series under Perfect Foresight (2010--2500+): (a) total disposable labour earnings $Y_t$, (b) gross annual inter-state migration rate $m_t$, (c) total national wealth $W_t$, and (d) wealth-to-earnings ratio $(W/Y)_t = W_t / Y_t$.}
+  \end{minipage}
+\end{figure}
+
+\subsection{Spatial Differences Across the Two Steady States}
+In this constant-price benchmark, comparing steady states (Figure~\ref{fig:trans_map_pf}) shows a strong North--South gradient: the South-East loses substantial population (over 80\% in Florida, 20--30\% across the region), while the North-East expands by 20--30\% and Alaska by up to 60\%. Mean wealth drops by about 25\% in Florida and Louisiana while rising by over 10\% in Montana and Oregon. National aggregates mask this destruction because damaged states lose most of their population weight; moreover, proportional state wealth losses systematically exceed wage drops, depressing local wealth-to-income ratios.
+
+\begin{figure}[!htb]
+  \centering
+  \caption{Transition Maps (Perfect Foresight)}
+  \label{fig:trans_map_pf}
+  \begin{minipage}[t]{0.32\textwidth}
+    \centering
+    \small{(a) $\Delta$ W/Y Ratio in level}
+    \includegraphics[width=\textwidth]{../Output/big_nu/graph_perfect_foresight/transition_maps/transition_maps_wealth_income_ratio_changes.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\textwidth}
+    \centering
+    \small{(b) $\Delta$ Local Population (\%)}
+    \includegraphics[width=\textwidth]{../Output/big_nu/graph_perfect_foresight/transition_maps/transition_maps_local_pop_changes_pct.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\textwidth}
+    \centering
+    \small{(c) $\Delta$ Mean Wealth (\%)}
+    \includegraphics[width=\textwidth]{../Output/big_nu/graph_perfect_foresight/transition_maps/transition_maps_pop_changes_pp.png}
+  \end{minipage}
+  \begin{minipage}{\textwidth}
+  \vspace{0.2em}
+  \footnotesize{\textbf{Note:} Terminal ($SS_\text{term}$) vs.\ initial ($SS_\text{init}$) steady state under Perfect Foresight: (a) $\Delta (W/Y)_\ell$, (b) relative population change $\Delta L_\ell\%$, and (c) percentage change in state mean per-capita wealth $\Delta \bar{a}_\ell\%$.}
+  \end{minipage}
+\end{figure}
+
+
+\section{Unpacking Wealth Dynamics}
+\label{sec:mechanisms}
+Why do mean wealth and the wealth-to-income ratio fall in damaged Southern states while rising in Northern havens? I derive the analytical saving motives and decompose these shifts.
+
+\subsection{Analytical Saving Motives}
+\label{sec:saving_motives}
+I decompose $\Delta a_{t+1} = a_{t+1} - a_t$ by introducing the model's mechanisms step by step. Without mobility ($J=1$) or idiosyncratic risk, defining permanent income $y_t^P = \frac{r}{1+r} \sum_{s=0}^{\infty} \frac{\tilde{y}_{t+s}}{(1+r)^s}$ and permanent amenity $A_t^P = \frac{r}{1+r} \sum_{s=0}^{\infty} \frac{\tilde{A}_{t+s}}{(1+r)^s}$ yields (under $\beta(1+r)=1$) the deterministic rule $\Delta a_{t+1} = (1+r)(\tilde{y}_t - y_t^P) + \frac{1+r}{\gamma}(\tilde{A}_t - A_t^P)$, expanding in incremental damages $\Delta D_{t+1} = D_{t+1} - D_t$ as:
+\begin{equation}
+    \Delta a_{t+1} = \sum_{s=0}^{\infty} \frac{1}{(1+r)^s} \left[ \underbrace{w \Delta D^w_{t+s+1}}_{\text{Wage loss}} + \underbrace{q \Delta D^q_{t+s+1}}_{\text{Housing cost rise}} + \underbrace{\frac{1}{\gamma} \Delta D^A_{t+s+1}}_{\text{Monetised amenity loss}} \right]
+    \label{eq:saving_climate}
+\end{equation}
+Workers save both for permanent-income smoothing and to offset anticipated amenity losses; once damages plateau ($\Delta D = 0$), this accumulation ceases ($\Delta a_{t+1} = 0$), explaining the $+4.5\%$ surge over 2010--2100 in Figure~\ref{fig:trans_dyn_pf}.
+
+Reintroducing the idiosyncratic income process adds a positive precautionary risk term $\frac{\gamma}{2}\allowbreak\sigma_{C, t+s+1}^2$, where $\sigma_{C, t+s}^2 = \bigl(\frac{r}{1+r} \tilde{w}_{t+s}\bigr)^2 \sigma_{\eta, t+s}^2 + \Omega_{t+s}^2 \sigma_{\epsilon, t+s}^2$ and $\Omega_{t+s} = \frac{r}{1+r} \sum_{k=0}^{\infty} \frac{\rho^k \tilde{w}_{t+s+k}}{(1+r)^k}$, alongside a \textit{damage-level dampening} term $-z_t \rho^s (1 - \rho) w D^w_{t+s}$: lower base wages shrink the dollar size of persistent income shocks, dampening both mean-reversion saving and monetary risk $\sigma_C^2$.
+
+With spatial mobility ($J > 1$), rewriting eq.~\eqref{eq:Xi} via next period's staying probability $\mu_{\ell\ell,t+1}$ from eq.~\eqref{eq:mu} ($\psi_{\ell\ell} = 0$) and iterating along the staying path yields:\footnote{The constant term $\ln(\bar{\lambda}J^{1/\nu})/\gamma$ is omitted for clarity.}
+\begin{equation}
+    \Delta a_{\ell, t+1} = \sum_{s=0}^{\infty} \frac{1}{(1+r)^s} \left[ \underbrace{(\tilde{y}_{\ell, t+s} - \tilde{y}_{\ell, t+s+1}) + \frac{1}{\gamma} (\tilde{A}_{\ell, t+s} - \tilde{A}_{\ell, t+s+1})}_{\text{Local Climate Damage Smoothing}} + \underbrace{\textcolor{emerald}{\frac{1}{\gamma \nu} \ln \mu_{\ell \ell, t+s+1}}}_{\textcolor{emerald}{\text{Option Value of Spatial Insurance}}} \right]
+    \label{eq:saving_spatial}
+\end{equation}
+Since $\ln \mu_{\ell\ell,t+s+1} \le 0$, mobility acts as an asymmetric insurance substitute: in damaged states, leaving becomes attractive ($\mu_{\ell\ell}$ falls), raising spatial insurance and depressing saving; in undamaged havens, degraded outside options push $\mu_{\ell\ell} \to 1$, eroding spatial insurance and forcing substitution toward saving. At the same time, preference shocks ($\varepsilon$) create a complementary demand for wealth to cushion consumption when migrating to locations with lower fundamentals.
+
+\subsection{Steady-State Wealth Decomposition}
+\label{sec:wealth_decomp}
+Between steady states ($\Delta D = 0$), transitional smoothing vanishes and the intensive shift in the saving rule for a worker of type $z$ staying in $\ell$ is:
+\begin{equation}
+    \Delta a_\ell^{\text{Saving Rule}}(z) \propto \sum_{s=0}^{\infty} \frac{1}{(1+r)^s} \left[ \underbrace{\textcolor{terracotta}{- z \rho^s (1-\rho) w \Delta^{SS} D^w_\ell}}_{\textcolor{terracotta}{\text{Damage-Level Dampening}}} + \underbrace{\textcolor{mutedgold}{\frac{\gamma}{2} \Delta^{SS} \sigma_{C, \ell}^2}}_{\textcolor{mutedgold}{\Delta\,\text{Precautionary Risk}}} + \underbrace{\textcolor{emerald}{\frac{1}{\gamma \nu} \Delta^{SS} \ln \mu_{\ell \ell}(z)}}_{\textcolor{emerald}{\Delta\,\text{Spatial Option Value}}} \right]
+    \label{eq:intensive_margin_decomposition}
+\end{equation}
+Using stationary productivity densities $\pi_\ell(z)$, total state-level per-capita wealth change separates this behavioural margin from \textit{spatial transition} (shifts in historical origins) and \textit{compositional sorting}:
+\begin{equation}
+    \Delta^{SS} \bar{a}_\ell = \int \pi_\ell^{\text{init}}(z) \Big[\Delta a_\ell^{\text{Saving Rule}}(z) + \underbrace{\textcolor{lightemerald}{\Delta a_\ell^{\text{Transition}}(z)}}_{\textcolor{lightemerald}{\text{Spatial Transition}}} \Big]\,\mathrm{d}z + \underbrace{\textcolor{cobaltblue}{\int \big[\pi_\ell^{\text{term}}(z) - \pi_\ell^{\text{init}}(z) \big] a_\ell^{\text{term}}(z)\,\mathrm{d}z}}_{\textcolor{cobaltblue}{\text{Compositional Sorting}}}
+    \label{eq:wealth_decomposition}
+\end{equation}
+
+\paragraph{Empirical Decomposition.} Figure~\ref{fig:trans_wy_pf} applies this shift-share decomposition across states. Precautionary risk is quantitatively negligible (as shock variances $\sigma^2_{\epsilon,\ell}, \sigma^2_{\eta,\ell}$ are held fixed), and spatial heterogeneity is driven by the three spatial components. First, the spatial option effect dominates: workers in climate havens (Alaska, Oregon) accumulate precautionary wealth against drawing a preference shock for a damaged state, whereas in Florida or Louisiana the option to leave suppresses saving. Second, spatial transition captures shifts in residents' historical origins: undamaged havens retain wealthier native cohorts while adjacent states absorb migrants from damaged neighbours (with low-baseline Louisiana gaining from wealthier remaining inflows and Montana recording a small loss from poorer neighbour inflows). Third, compositional sorting reinforces this divergence as high-productivity, high-saving workers leave Florida and Louisiana for Alaska and Oregon.
+
+\begin{figure}[!htb]
+  \centering
+  \caption{Decomposition of State Wealth Changes (Perfect Foresight)}
+  \label{fig:trans_wy_pf}
+  \includegraphics[width=0.55\textwidth]{../Output/big_nu/graph_perfect_foresight/exact_percapita_decomposition_bar_no_counterfactual_no_counterfactual.png}
+  \begin{minipage}{\textwidth}
+  \vspace{0.2em}
+  \footnotesize{\textbf{Note:} Shift-share decomposition of state per-capita wealth change $\Delta \bar{a}_\ell = \bar{a}_{\ell, \text{term}} - \bar{a}_{\ell, \text{init}}$ under Perfect Foresight into Income Dampening, Precautionary Risk, Spatial Option, Spatial Transition, and Compositional Sorting.}
+  \end{minipage}
+\end{figure}
+
+
+\section{Counterfactuals and Welfare Analysis}
+\label{sec:counterfactuals}
+I now evaluate counterfactuals that vary expectations or shut down each adaptation margin.
+
+\subsection{Myopia, Autarky, and Hand-to-Mouth Counterfactuals}
+\label{sec:margins}
+\paragraph{Counterfactual 1: Myopia.} Agents base decisions on current conditions, solving the fixed point of eq.~\eqref{eq:Xi} period by period. While the economy reaches the same terminal steady state, mobility peaks a decade later (2100 vs.\ 2090), and without foresight agents draw down wealth as unexpected damages arrive; rebuilding assets after 2100 extends convergence from 300 to about 400 years (Figure~\ref{fig:welfare_comp_pc}(a)).
+
+\paragraph{Counterfactual 2: Suppressing Spatial Mobility (Autarky).} Setting $\psi_{j\ell} = 10^8$ ($j \neq \ell$) shuts down migration; a Difference-in-Differences comparison against a no-climate autarky control path isolates the climate shock. Without spatial insurance, the no-climate wealth-to-income ratio surges from 4.1 to 7.3. Under climate change, aggregate earnings fall by 1.1\% and wealth-to-income peaks at $+6\%$ above the control path (vs.\ $+4.5\%$ in the baseline; Figure~\ref{fig:welfare_comp_pc}(a)), while spatial option, transition, and sorting channels vanish, leaving muted and near-uniform wealth changes across states driven by damage-dampening and risk (Figure~\ref{fig:spatial_hetero_no_migration}).
+
+\begin{figure}[!htb]
+  \centering
+  \caption{Transition Map (No Migration): $\Delta$ Mean Wealth (\%)}
+  \label{fig:spatial_hetero_no_migration}
+  \includegraphics[width=0.36\textwidth]{../Output/big_nu/graph_no_migration_did/transition_maps/transition_maps_pop_changes_pp.png}
+  \begin{minipage}{\textwidth}
+  \vspace{0.2em}
+  \footnotesize{\textbf{Note:} Terminal ($SS_\text{term}$) vs.\ initial ($SS_\text{init}$) steady state under No Migration autarky ($\Delta L_\ell\% \equiv 0$): percentage change in state mean per-capita wealth $\Delta \bar{a}_\ell\%$.}
+  \end{minipage}
+\end{figure}
+
+\paragraph{Counterfactual 3: Suppressing Wealth Accumulation (Hand-to-Mouth).} When saving is shut down, workers consume their disposable income each period ($c_{\ell,t} = \tilde{y}_{\ell,t} + \tilde{w}_{\ell,t}z^\prime + \tilde{w}_{\ell,t}\eta^\prime$), assets equal zero, and the continuation value becomes:
+\begin{equation}
+\Xi_{\ell,t}(z^\prime) = -\frac{1}{\gamma} \ln \left( \exp\left(F_{\ell,t}(z^\prime)\right) + \beta \Omega_{\ell,t}(z^\prime) \right)
+\label{eq:Xi_nosaving}
+\end{equation}
+where $F_{\ell,t}(z^\prime) = -\gamma \tilde{y}_{\ell,t} - \gamma \tilde{w}_{\ell,t} z^\prime - \tilde{A}_{\ell,t} + \frac{1}{2}(\gamma \tilde{w}_{\ell,t})^2 \sigma_{\eta,\ell}^2$ is the flow utility from consuming current income, and $\Omega_{\ell,t}(z^\prime) = \bar{\lambda} \left[ \frac{1}{J} \sum_{m=1}^J e^{-\nu \psi_{\ell m}} \left( \mathbb{E}_{z^{\prime\prime}|z^\prime, m} \left[ e^{-\gamma \Xi_{m,t+1}(z^{\prime\prime})} \right] \right)^{-\nu} \right]^{-1/\nu}$ captures future mobility options. Without saving, more workers start in poorer Southern states and the migration rate rises from 2.5\% to 2.7\% (peaking near 2.75\% in 2090), confirming substitutability. Yet spatial reallocation is muted (Florida loses about 60\% vs.\ 80\% in the baseline) because the variance penalty $\frac{1}{2}(\gamma \tilde{w}_{\ell,t})^2 \sigma_{\eta,\ell}^2$ scales with $\sigma_{\eta,\ell}^2$ and (under CARA) $\tilde{w}_{\ell,t}^2$, diverting hand-to-mouth migrants from high-wage Northern states.
+
+\subsection{Welfare Evaluation and Cross-Scenario Analysis}
+\label{sec:audit}
+The Certainty Equivalent flow of a worker in $(\ell, z, a)$ is $CE_t(\ell, z, a) = \frac{r}{1+r}\, a + CE_t(\ell, z, 0)$, with zero-wealth continuation flow $CE_t(\ell, z, 0) = \Xi_{\ell,t}(z)$. With initial material flow consumption $c^{\text{init}}_{\ell} \equiv \tilde{y}^{\text{init}}_\ell + \frac{r}{1+r}\,\bar{a}^{\text{init}}(\ell)$, the national Consumption Equivalent Variation (equal to compensating variation under CARA) is:
+\begin{equation}\label{eq:lambda_nat}
+    \text{CEV}_t \;=\; \frac{\displaystyle\sum_{\ell=1}^{J} \overline{CE}_t(\ell)\, L_{\ell,t} \;-\; \sum_{\ell=1}^{J} \overline{CE}^{\,\text{init}}(\ell)\, L^{\text{init}}_{\ell}}{\displaystyle\sum_{\ell=1}^{J}\, c^{\text{init}}_{\ell}\; L^{\text{init}}_{\ell}}.
+\end{equation}
+
+\begin{figure}[!htb]
+  \centering
+  \caption{Macro Comparison: Wealth-to-Earnings and Welfare}
+  \label{fig:welfare_comp_pc}
+  \vspace{0.2em}
+  \begin{minipage}[t]{0.37\textwidth}
+    \centering
+    \small{(a) Wealth-to-Earnings}
+    \includegraphics[width=\textwidth]{../Output/big_nu/graph_macro_audit/macro_wy_frictions/macro_wy_frictions_macro_wy_delta_wy_pct.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.37\textwidth}
+    \centering
+    \small{(b) Welfare (CE)}
+    \includegraphics[width=\textwidth]{../Output/big_nu/graph_welfare_audit/welfare_audit_all_scenarios_ce_pct_frictions.png}
+  \end{minipage}
+  \vspace{0.2em}
+  \begin{minipage}{\textwidth}
+    \footnotesize{\textbf{Note:} Cross-scenario comparison (Perfect Foresight, Myopia, No Saving, and No Migration [Autarky]): (a) wealth-to-earnings ratio $(W/Y)_t$, and (b) percentage change in aggregate consumption-equivalent (CE) welfare relative to initial material consumption.}
+  \end{minipage}
+\end{figure}
+
+Figure~\ref{fig:welfare_comp_pc}(b) reports $\text{CEV}_t$ across scenarios. At $t = 1$, welfare drops by 1\% on impact in forward-looking scenarios (including No Saving) as continuation values discount future damages, whereas Myopia reflects perceived continuation values $\Xi^{\text{Myopia}}_{\ell,t}$ until $t = 90$ (2100), when damages stabilise and beliefs coincide ($\Xi^{\text{Myopia}}_{\ell,90} = \Xi_{\ell,90}$). At $t = 90$, Myopia suffers a 0.8\% objective loss and Autarky a 0.65\% loss, versus 0.2\% in the baseline: over the medium run, anticipating damages without moving outperforms moving without foresight. No Saving suffers the steepest loss at $t = 90$ ($-3\%$), confirming saving as the primary smoothing margin; in the long run, Baseline and Myopia stabilise at $-0.5\%$, Autarky at $-1.5\%$ (three times larger), and No Saving at $-2.8\%$.
+
+
+\section{Discussion}
+\label{sec:discussion}
+Three abstractions qualify these results. First, CARA preferences imply zero wealth effects and no borrowing constraints, letting households borrow freely to finance moves and overlooking spatial poverty traps. Second, fixing $r = 0.03$ in a partial-equilibrium endowment economy abstracts from interest-rate declines from wealth accumulation and direct physical-capital damages, potentially overstating saving efficacy. Third, omitting congestion and agglomeration forces ignores rising Northern housing costs, potentially overstating spatial adaptation. Indeed, the baseline welfare loss ($-0.5\%$) is an order of magnitude smaller than US studies restricting adaptation \citep{hsiang_estimating_2017, bilal_anticipating_nodate}, whose mobile hand-to-mouth workers and immobile capitalists match my No Saving counterfactual ($-2.8\%$), showing that omitting foresight, saving, and mobility biases costs upward.
+
+\section{Conclusion}
+\label{sec:conclusion}
+This paper integrates saving and migration as joint adaptation mechanisms in a dynamic spatial model calibrated to the US economy. Under perfect foresight, spatial reallocation and anticipatory saving limit long-run welfare losses to 0.5\%, while reshaping the geography of wealth. Although CARA preferences make individual choices independent of current wealth, counterfactuals reveal indirect links via continuation values, income-risk exposure, and spatial option values: suppressing mobility shifts adaptation onto precautionary wealth, whereas suppressing saving exposes hand-to-mouth migrants to income variance and diverts them from high-wage Northern states.
+
+Abstracting from pecuniary moving costs and fiscal tools, three suggestive policy lessons emerge: credible climate projections foster early precautionary saving; mobility aid and financial insurance work best jointly to buffer destination earnings risk; and the gap between savers ($-0.5\%$) and hand-to-mouth workers ($-2.8\%$) tentatively favours portable liquidity support over place-based transfers. Future work could add credit constraints, endogenous prices, and remittances.
+
+\begingroup
+\footnotesize
+\setlength{\bibsep}{0pt}
+\bibliographystyle{ecta}
+\bibliography{../references}
+\endgroup
+
+\end{document}
